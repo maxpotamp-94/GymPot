@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GymGODMODE">
+<meta name="theme-color" content="#080808">
+<title>GymGODMODE</title>
+
+<!-- PWA Manifest inline -->
+<script>
+const manifestData = {
+  name: "GymGODMODE",
+  short_name: "GymGOD",
+  description: "Il tuo diario di palestra definitivo",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#080808",
+  theme_color: "#080808",
+  orientation: "portrait",
+  icons: [
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%23080808'/%3E%3Crect x='0' y='0' width='192' height='4' fill='%23e8ff00'/%3E%3Ctext x='96' y='110' font-family='Arial Black' font-size='72' font-weight='900' text-anchor='middle' fill='%23e8ff00'%3E💪%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" },
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23080808'/%3E%3Crect x='0' y='0' width='512' height='8' fill='%23e8ff00'/%3E%3Ctext x='256' y='300' font-family='Arial Black' font-size='200' text-anchor='middle' fill='%23e8ff00'%3E💪%3C/text%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml" }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifestData)], {type:'application/json'});
+const manifestURL = URL.createObjectURL(blob);
+document.write('<link rel="manifest" href="'+manifestURL+'">');
+</script>
+
+<!-- Apple touch icon SVG inline -->
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4xLWMwMDEgNzkuYTg3MzI3ZiwgMjAyMy8wNi8yNS0xODoxNDo1NyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI1LjEgKE1hY2ludG9zaCkiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MDAwMDAwMDEiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MDAwMDAwMDEiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDowMDAwMDAwMCIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDowMDAwMDAwMCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PiD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCACAAIADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAABAUCAwYBB//EADQQAAIBAwMCBAQFBAMBAAAAAAECAwAEERIhBTFBUWETInGBkQYUMqGxwfAjQlLR4fH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/EACIRAAICAgMBAQEBAAAAAAAAAAABAhEhMRJBUWEDcf/aAAwDAQACEQMRAD8A+f0pSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKAFKUoAUpSgBSlKA">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #080808;
+  color: #f0f0f0;
+  font-family: 'DM Mono', 'Courier New', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+:root {
+  --bg: #080808;
+  --s1: #111111;
+  --s2: #191919;
+  --border: #282828;
+  --muted: #4a4a4a;
+  --text: #f0f0f0;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ── HEADER ── */
+.hdr {
+  padding: max(env(safe-area-inset-top, 0px) + 14px, 14px) 18px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.hdr-row { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: 'Bebas Neue', 'Arial Black', sans-serif; font-size: 26px; letter-spacing: 3px; line-height: 1; }
+.logo-g { color: #e8ff00; }
+.logo-m { color: #ff4d00; }
+.hdr-sub { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-top: 1px; }
+.week-ctrl { display: flex; align-items: center; border: 1px solid var(--border); }
+.wc-btn { background: none; border: none; color: var(--muted); cursor: pointer; padding: 8px 12px; font-size: 18px; line-height: 1; transition: color .12s; }
+.wc-btn:active { color: #e8ff00; }
+.wc-lbl { font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 2px; padding: 0 8px; color: #e8ff00; min-width: 82px; text-align: center; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+
+/* ── HOME ── */
+.days-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 18px; flex: 1; align-content: start; }
+.day-card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  padding: 18px 14px 14px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  -webkit-tap-highlight-color: transparent;
+}
+.day-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--dc, #e8ff00); }
+.day-card:active { opacity: .85; transform: scale(.98); }
+.dc-emoji { font-size: 36px; line-height: 1; margin-bottom: 10px; }
+.dc-label { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 3px; color: var(--dc, #e8ff00); line-height: 1; }
+.dc-focus { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+.dc-badge { position: absolute; top: 10px; right: 10px; font-size: 8px; letter-spacing: 1px; padding: 2px 7px; border: 1px solid var(--dc, #e8ff00); color: var(--dc, #e8ff00); background: rgba(0,0,0,.7); text-transform: uppercase; }
+.dc-bar { height: 2px; background: var(--border); margin-top: 10px; }
+.dc-bar-fill { height: 100%; transition: width .4s; }
+.dc-info { font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+
+/* ── BOTTOM STATS ── */
+.bstats { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--border); }
+.bs { text-align: center; padding: 12px 0; }
+.bs + .bs { border-left: 1px solid var(--border); }
+.bs-n { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: #e8ff00; line-height: 1; }
+.bs-l { font-size: 7px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+/* ── DETAIL ── */
+.detail { flex: 1; display: flex; flex-direction: column; }
+.det-hdr {
+  padding: max(env(safe-area-inset-top, 0px) + 12px, 12px) 18px 12px;
+  background: var(--bg);
+  border-bottom: 2px solid var(--dc, #e8ff00);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.back { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 24px; padding: 0 4px 0 0; }
+.back:active { color: #f0f0f0; }
+.det-emoji { font-size: 26px; }
+.det-label { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 3px; color: var(--dc, #e8ff00); line-height: 1; }
+.det-sub { font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 1px; }
+.det-done-badge { margin-left: auto; font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--dc, #e8ff00); border: 1px solid var(--dc, #e8ff00); padding: 4px 10px; flex-shrink: 0; }
+
+.exlist { padding: 14px 18px 100px; overflow-y: auto; }
+
+/* ── EXERCISE ── */
+.exb { background: var(--s1); border: 1px solid var(--border); margin-bottom: 12px; position: relative; overflow: hidden; }
+.exb::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--dc, #e8ff00); }
+.exb-head { padding: 11px 12px 9px 15px; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.ex-name { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1.5px; color: var(--text); line-height: 1.1; }
+.ex-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.tag { display: inline-block; padding: 2px 7px; font-size: 7px; letter-spacing: 1px; text-transform: uppercase; background: var(--s2); border: 1px solid var(--border); color: var(--muted); }
+.tag-rp { border-color: #ff6b35; color: #ff6b35; }
+.tag-ds { border-color: #b44fff; color: #b44fff; }
+.tag-ss { border-color: #ff6b35; color: #ff6b35; }
+.note-btn { background: none; border: 1px solid var(--border); color: var(--muted); cursor: pointer; padding: 5px 9px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+.note-btn:active { border-color: var(--dc, #e8ff00); color: var(--dc, #e8ff00); }
+.ex-note { width: 100%; background: var(--bg); border: none; border-top: 1px solid var(--border); color: var(--muted); padding: 8px 15px; font-family: 'DM Mono', monospace; font-size: 11px; outline: none; resize: none; }
+.ex-note:focus { color: var(--text); background: var(--s2); }
+.ex-note::placeholder { color: var(--border); }
+
+/* ── SERIE ── */
+.serie-wrap { border-top: 1px solid var(--border); }
+.serie-row { border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 36px 1fr; align-items: start; }
+.serie-row:last-child { border-bottom: none; }
+.serie-left { padding: 10px 6px 10px 12px; border-right: 1px solid var(--border); }
+.serie-n { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--dc, #e8ff00); line-height: 1; }
+.tec-badge { font-size: 7px; letter-spacing: .8px; text-transform: uppercase; padding: 2px 5px; border: 1px solid; margin-top: 3px; line-height: 1.3; display: block; }
+.tec-rp { border-color: #ff6b35; color: #ff6b35; }
+.tec-ds { border-color: #b44fff; color: #b44fff; }
+.tec-am { border-color: #00d4ff; color: #00d4ff; }
+.serie-right { overflow: hidden; }
+.scroll-hint { font-size: 7px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 4px 8px 2px; opacity: .5; text-align: center; }
+.weeks-scroll { display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; }
+.weeks-scroll::-webkit-scrollbar { display: none; }
+
+/* ── WEEK CELL ── */
+.wk-cell { flex-shrink: 0; min-width: 86px; border-right: 1px solid var(--border); padding: 5px 6px 6px; scroll-snap-align: start; }
+.wk-cell:last-child { border-right: none; }
+.wk-cell.cur .wk-hdr { color: var(--dc, #e8ff00); }
+.wk-hdr { font-size: 7px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px solid var(--border); }
+.wk-inputs { display: flex; align-items: center; justify-content: center; gap: 3px; }
+.wk-inp {
+  width: 35px; background: var(--bg); border: 1px solid var(--border);
+  color: var(--text); padding: 6px 3px;
+  font-family: 'DM Mono', monospace; font-size: 12px; text-align: center; outline: none;
+}
+.wk-inp:focus { border-color: var(--dc, #e8ff00); }
+.wk-inp.cur-w { border-color: rgba(232,255,0,.3); }
+.wk-inp.filled { background: var(--s2); }
+.wk-sep { font-size: 11px; color: var(--muted); }
+.wk-lbl { display: flex; justify-content: space-between; margin-top: 2px; padding: 0 2px; }
+.wk-lbl span { font-size: 6px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+
+/* ── FAB ── */
+.fab {
+  position: fixed;
+  bottom: max(env(safe-area-inset-bottom, 0px) + 16px, 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: none;
+  cursor: pointer;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 200;
+  max-width: calc(480px - 36px);
+  width: calc(100% - 36px);
+  box-shadow: 0 4px 20px rgba(0,0,0,.6);
+}
+.fab:active { opacity: .85; transform: translateX(-50%) scale(.98); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: #e8ff00;
+  color: #000;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  padding: 10px 20px;
+  z-index: 300;
+  opacity: 0;
+  transition: all .3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── OFFLINE BADGE ── */
+.offline-badge {
+  position: fixed;
+  bottom: max(env(safe-area-inset-bottom, 0px) + 80px, 80px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff4d00;
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  z-index: 300;
+  display: none;
+}
+.offline-badge.show { display: block; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fu { animation: fadeUp .22s ease both; }
+.fu1 { animation-delay: .03s; } .fu2 { animation-delay: .07s; } .fu3 { animation-delay: .11s; } .fu4 { animation-delay: .15s; }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <header class="hdr">
+    <div class="hdr-row">
+      <div>
+        <div class="logo"><span class="logo-g">Gym</span><span class="logo-m">GOD</span><span class="logo-g">MODE</span></div>
+        <div class="hdr-sub">La tua scheda definitiva</div>
+      </div>
+      <div class="week-ctrl">
+        <button class="wc-btn" onclick="changeWeek(-1)">‹</button>
+        <div class="wc-lbl" id="weekLabel">WEEK 1</div>
+        <button class="wc-btn" onclick="changeWeek(1)">›</button>
+      </div>
+    </div>
+  </header>
+  <div id="main"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="offline-badge" id="offlineBadge">● OFFLINE</div>
+
+<script>
+// ─────────────────────────────────
+// DATI SCHEDA
+// ─────────────────────────────────
+const SCHEDA = [
+  {
+    id:"g1", label:"GIORNO 1", focus:"PUSH · PULL · ARMS", emoji:"💪", color:"#e8ff00",
+    esercizi:[
+      {id:"g1e1", nome:"Chest press elastico",            serie:3, tecnica:["","","Rest-pause"],              superset:false},
+      {id:"g1e2", nome:"Rematore elastico",               serie:3, tecnica:["","","Rest-pause"],              superset:false},
+      {id:"g1e3", nome:"Military press elastico",         serie:3, tecnica:["","","Drop-set"],                superset:false},
+      {id:"g1e4", nome:"Curl bilaterale + Lat pulldown",  serie:3, tecnica:["","","Drop-set sul curl"],       superset:true},
+      {id:"g1e5", nome:"Curl alternato + Alzate lat.",    serie:3, tecnica:["","","Rest-pause alzate"],       superset:true},
+      {id:"g1e6", nome:"Reverse curl + Wrist curl",       serie:2, tecnica:["",""],                          superset:true},
+      {id:"g1e7", nome:"Plank / Farmer hold",             serie:1, tecnica:[""],                             superset:false},
+    ]
+  },
+  {
+    id:"g2", label:"GIORNO 2", focus:"LEGS · GLUTES", emoji:"🦵", color:"#ff6b35",
+    esercizi:[
+      {id:"g2e1", nome:"Squat elastico",                  serie:4, tecnica:["","","","Drop-set"],             superset:false},
+      {id:"g2e2", nome:"Stacco rumeno elastico",          serie:3, tecnica:["","","Rest-pause"],              superset:false},
+      {id:"g2e3", nome:"Bulgarian + Leg curl",            serie:3, tecnica:["","","Drop-set leg curl"],       superset:true},
+      {id:"g2e4", nome:"Hip thrust + Calf raise",         serie:3, tecnica:["","","Rest-pause polpacci"],     superset:true},
+      {id:"g2e5", nome:"Plank laterale",                  serie:1, tecnica:[""],                             superset:false},
+    ]
+  },
+  {
+    id:"g3", label:"GIORNO 3", focus:"CHEST · BACK · ARMS", emoji:"🏋️", color:"#00d4ff",
+    esercizi:[
+      {id:"g3e1", nome:"Chest press inclinato",             serie:3, tecnica:["","","Rest-pause"],              superset:false},
+      {id:"g3e2", nome:"Rematore basso",                    serie:3, tecnica:["","","Drop-set"],                superset:false},
+      {id:"g3e3", nome:"Lat braccia dritte",                serie:2, tecnica:["","Rest-pause"],                 superset:false},
+      {id:"g3e4", nome:"French press + Curl concentrato",   serie:3, tecnica:["","","Drop-set french press"],   superset:true},
+      {id:"g3e5", nome:"Pushdown + Alzate laterali",        serie:3, tecnica:["","","Rest-pause alzate"],       superset:true},
+      {id:"g3e6", nome:"Reverse wrist curl + Farmer walk",  serie:2, tecnica:["",""],                          superset:true},
+      {id:"g3e7", nome:"Curl AMRAP",                        serie:1, tecnica:["Drop-set ultimi 15s"],           superset:false},
+    ]
+  },
+  {
+    id:"g4", label:"GIORNO 4", focus:"LEGS · POWER", emoji:"⚡", color:"#b44fff",
+    esercizi:[
+      {id:"g4e1", nome:"Stacco rumeno pesante",             serie:4, tecnica:["","","","Rest-pause"],            superset:false},
+      {id:"g4e2", nome:"Squat frontale / Goblet",           serie:3, tecnica:["","","Drop-set"],                 superset:false},
+      {id:"g4e3", nome:"Leg extension + Ponte glutei",      serie:3, tecnica:["","","Drop-set leg extension"],   superset:true},
+      {id:"g4e4", nome:"Affondi bulgari + Calf seated",     serie:3, tecnica:["","","Rest-pause polpacci"],      superset:true},
+      {id:"g4e5", nome:"Plank",                             serie:1, tecnica:[""],                              superset:false},
+    ]
+  }
+];
+
+const MAX_WEEKS = 12;
+const SK = "gymgod-v4-pwa";
+const WK = "gymgod-week-v4";
+
+// ─────────────────────────────────
+// STATE
+// ─────────────────────────────────
+let allData = {};
+let curWeek = 1;
+let selDay = null;
+let noteOpen = {};
+
+try { allData = JSON.parse(localStorage.getItem(SK)) || {}; } catch(e) { allData = {}; }
+try { curWeek = parseInt(localStorage.getItem(WK) || "1"); } catch(e) { curWeek = 1; }
+
+function persist() {
+  try { localStorage.setItem(SK, JSON.stringify(allData)); } catch(e) {}
+  try { localStorage.setItem(WK, String(curWeek)); } catch(e) {}
+}
+
+// ─────────────────────────────────
+// HELPERS
+// ─────────────────────────────────
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function getVal(dayId, esId, si) {
+  const wk = `w${curWeek}`;
+  return allData[wk]?.[dayId]?.[esId]?.[`s${si}`] || {peso:"", reps:""};
+}
+
+function setVal(dayId, esId, si, field, val) {
+  const wk = `w${curWeek}`;
+  if (!allData[wk]) allData[wk] = {};
+  if (!allData[wk][dayId]) allData[wk][dayId] = {};
+  if (!allData[wk][dayId][esId]) allData[wk][dayId][esId] = {};
+  if (!allData[wk][dayId][esId][`s${si}`]) allData[wk][dayId][esId][`s${si}`] = {peso:"",reps:""};
+  allData[wk][dayId][esId][`s${si}`][field] = val;
+  persist();
+}
+
+function getNote(dayId, esId) {
+  const wk = `w${curWeek}`;
+  return allData[wk]?.[dayId]?.['note_' + esId] || "";
+}
+
+function setNote(dayId, esId, val) {
+  const wk = `w${curWeek}`;
+  if (!allData[wk]) allData[wk] = {};
+  if (!allData[wk][dayId]) allData[wk][dayId] = {};
+  allData[wk][dayId]['note_' + esId] = val;
+  persist();
+}
+
+function isDone(dayId) {
+  const wk = `w${curWeek}`;
+  return allData[wk]?.[dayId]?.__done || false;
+}
+
+function toggleDone(dayId, color) {
+  const wk = `w${curWeek}`;
+  if (!allData[wk]) allData[wk] = {};
+  if (!allData[wk][dayId]) allData[wk][dayId] = {};
+  allData[wk][dayId].__done = !allData[wk][dayId].__done;
+  persist();
+  showToast(allData[wk][dayId].__done ? "✓ ALLENAMENTO COMPLETATO!" : "RIAPERTURA ALLENAMENTO");
+  renderDetail(selDay);
+}
+
+function getPct(dayId) {
+  const wk = `w${curWeek}`;
+  const g = SCHEDA.find(x => x.id === dayId);
+  if (!g) return 0;
+  let total = 0, filled = 0;
+  g.esercizi.forEach(es => {
+    for (let si = 0; si < es.serie; si++) {
+      total++;
+      const v = allData[wk]?.[dayId]?.[es.id]?.[`s${si}`];
+      if (v?.peso || v?.reps) filled++;
+    }
+  });
+  return total > 0 ? Math.round((filled/total)*100) : 0;
+}
+
+function getWeekDone() { return SCHEDA.filter(g => isDone(g.id)).length; }
+
+function getWeekVol() {
+  const wk = `w${curWeek}`;
+  let vol = 0;
+  SCHEDA.forEach(g => g.esercizi.forEach(es => {
+    for (let si = 0; si < es.serie; si++) {
+      const v = allData[wk]?.[g.id]?.[es.id]?.[`s${si}`];
+      if (v?.peso && v?.reps) vol += parseFloat(v.peso) * parseFloat(v.reps);
+    }
+  }));
+  return vol > 999 ? (vol/1000).toFixed(1)+'k' : Math.round(vol)+'';
+}
+
+function getTotalSessions() {
+  let n = 0;
+  Object.values(allData).forEach(wk => Object.values(wk).forEach(d => { if (d.__done) n++; }));
+  return n;
+}
+
+function tecClass(t) {
+  if (!t) return "";
+  const l = t.toLowerCase();
+  if (l.includes("rest")) return "tec-rp";
+  if (l.includes("drop")) return "tec-ds";
+  if (l.includes("amrap")) return "tec-am";
+  return "";
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ─────────────────────────────────
+// RENDER HOME
+// ─────────────────────────────────
+function renderHome() {
+  selDay = null;
+  noteOpen = {};
+  document.getElementById('weekLabel').textContent = `WEEK ${curWeek}`;
+  const weekDone = getWeekDone();
+  const weekVol = getWeekVol();
+  const totalSess = getTotalSessions();
+
+  let cards = '';
+  SCHEDA.forEach((g, i) => {
+    const pct = getPct(g.id);
+    const done = isDone(g.id);
+    cards += `
+      <div class="day-card fu fu${i+1}" style="--dc:${g.color}" onclick="openDay('${g.id}')">
+        ${done ? `<div class="dc-badge">✓ DONE</div>` : ''}
+        <div>
+          <div class="dc-emoji">${g.emoji}</div>
+          <div class="dc-label">${g.label}</div>
+          <div class="dc-focus">${g.focus}</div>
+        </div>
+        <div>
+          <div class="dc-bar"><div class="dc-bar-fill" style="width:${pct}%;background:${g.color}"></div></div>
+          <div class="dc-info">${g.esercizi.length} esercizi · ${pct}% W${curWeek}</div>
+        </div>
+      </div>`;
+  });
+
+  document.getElementById('main').innerHTML = `
+    <div class="days-grid">${cards}</div>
+    <div class="bstats">
+      <div class="bs"><div class="bs-n">${curWeek}</div><div class="bs-l">Settimana</div></div>
+      <div class="bs"><div class="bs-n">${weekDone}/4</div><div class="bs-l">Giorni W${curWeek}</div></div>
+      <div class="bs"><div class="bs-n">${weekVol}</div><div class="bs-l">Volume kg</div></div>
+    </div>`;
+}
+
+// ─────────────────────────────────
+// RENDER DETAIL
+// ─────────────────────────────────
+function renderDetail(giorno) {
+  selDay = giorno;
+  document.getElementById('weekLabel').textContent = `WEEK ${curWeek}`;
+  const done = isDone(giorno.id);
+  const showWeeks = Math.min(curWeek + 2, MAX_WEEKS);
+
+  let exHtml = '';
+  giorno.esercizi.forEach((es, idx) => {
+    const noteVal = getNote(giorno.id, es.id);
+    const nOpen = noteOpen[es.id] || false;
+
+    let tagHtml = `<span class="tag">${es.serie} serie</span>`;
+    if (es.superset) tagHtml += `<span class="tag tag-ss">SUPERSET</span>`;
+    es.tecnica.filter(Boolean).forEach(t => {
+      const tc = t.toLowerCase().includes("rest") ? "tag-rp" : t.toLowerCase().includes("drop") ? "tag-ds" : "";
+      tagHtml += `<span class="tag ${tc}">${esc(t)}</span>`;
+    });
+
+    let serieHtml = '';
+    for (let si = 0; si < es.serie; si++) {
+      const tec = es.tecnica[si] || "";
+      let weekCells = '';
+      for (let wi = 1; wi <= showWeeks; wi++) {
+        const v = getVal(giorno.id, es.id, si);
+        const isCurW = wi === curWeek;
+        // We need actual stored value for each week separately
+        const wkData = allData[`w${wi}`]?.[giorno.id]?.[es.id]?.[`s${si}`] || {peso:"",reps:""};
+        const filled = wkData.peso || wkData.reps;
+        weekCells += `
+          <div class="wk-cell${isCurW?' cur':''}" >
+            <div class="wk-hdr">W${wi}</div>
+            <div class="wk-inputs">
+              <input class="wk-inp${isCurW?' cur-w':''}${filled?' filled':''}"
+                type="text" inputmode="decimal" placeholder="kg"
+                value="${esc(wkData.peso)}"
+                onchange="handleInput('${giorno.id}','${es.id}',${si},${wi},'peso',this.value)"
+                onfocus="scrollToWeek(this)"
+              >
+              <span class="wk-sep">×</span>
+              <input class="wk-inp${isCurW?' cur-w':''}${filled?' filled':''}"
+                type="text" inputmode="numeric" placeholder="rep"
+                value="${esc(wkData.reps)}"
+                onchange="handleInput('${giorno.id}','${es.id}',${si},${wi},'reps',this.value)"
+                onfocus="scrollToWeek(this)"
+              >
+            </div>
+            <div class="wk-lbl"><span>kg</span><span>rep</span></div>
+          </div>`;
+      }
+
+      serieHtml += `
+        <div class="serie-row">
+          <div class="serie-left">
+            <div class="serie-n">${si+1}</div>
+            ${tec ? `<span class="tec-badge ${tecClass(tec)}">${esc(tec.length>14?tec.slice(0,14)+'…':tec)}</span>` : ''}
+          </div>
+          <div class="serie-right">
+            <div class="scroll-hint">← scorri settimane →</div>
+            <div class="weeks-scroll" id="ws_${es.id}_${si}">${weekCells}</div>
+          </div>
+        </div>`;
+    }
+
+    exHtml += `
+      <div class="exb fu fu${Math.min(idx+1,4)}" style="--dc:${giorno.color}" id="exb_${es.id}">
+        <div class="exb-head">
+          <div>
+            <div class="ex-name">${esc(es.nome)}</div>
+            <div class="ex-tags">${tagHtml}</div>
+          </div>
+          <button class="note-btn" style="--dc:${giorno.color}" onclick="toggleNote('${giorno.id}','${es.id}','${giorno.color}')">
+            ${nOpen ? '✕' : '📝 note'}
+          </button>
+        </div>
+        ${nOpen ? `<textarea class="ex-note" rows="2" placeholder="Note, sensazioni, variazioni..." onchange="handleNote('${giorno.id}','${es.id}',this.value)">${esc(noteVal)}</textarea>` : ''}
+        <div class="serie-wrap">${serieHtml}</div>
+      </div>`;
+  });
+
+  document.getElementById('main').innerHTML = `
+    <div class="detail" style="--dc:${giorno.color}">
+      <div class="det-hdr">
+        <button class="back" onclick="renderHome()">←</button>
+        <span class="det-emoji">${giorno.emoji}</span>
+        <div>
+          <div class="det-label">${giorno.label}</div>
+          <div class="det-sub">${giorno.focus} · WEEK ${curWeek}</div>
+        </div>
+        ${done ? `<div class="det-done-badge">✓ COMPLETATO</div>` : ''}
+      </div>
+      <div class="exlist">${exHtml}</div>
+    </div>
+    <button class="fab"
+      style="background:${done?'#0d0d0d':giorno.color};color:${done?giorno.color:'#000'};border:${done?'2px solid '+giorno.color:'none'}"
+      onclick="toggleDone('${giorno.id}','${giorno.color}')">
+      ${done ? '✕  RIAPRI ALLENAMENTO' : '✓  SEGNA COME COMPLETATO'}
+    </button>`;
+
+  // Auto-scroll settimana corrente
+  setTimeout(() => {
+    giorno.esercizi.forEach(es => {
+      for (let si = 0; si < es.serie; si++) {
+        const row = document.getElementById(`ws_${es.id}_${si}`);
+        if (row) {
+          const curCell = row.querySelector('.cur');
+          if (curCell) row.scrollLeft = Math.max(0, curCell.offsetLeft - 10);
+        }
+      }
+    });
+  }, 80);
+}
+
+function openDay(dayId) {
+  const g = SCHEDA.find(x => x.id === dayId);
+  if (g) renderDetail(g);
+}
+
+function toggleNote(dayId, esId, color) {
+  noteOpen[esId] = !noteOpen[esId];
+  renderDetail(selDay);
+}
+
+function handleInput(dayId, esId, si, weekNum, field, val) {
+  const wk = `w${weekNum}`;
+  if (!allData[wk]) allData[wk] = {};
+  if (!allData[wk][dayId]) allData[wk][dayId] = {};
+  if (!allData[wk][dayId][esId]) allData[wk][dayId][esId] = {};
+  if (!allData[wk][dayId][esId][`s${si}`]) allData[wk][dayId][esId][`s${si}`] = {peso:"",reps:""};
+  allData[wk][dayId][esId][`s${si}`][field] = val;
+  persist();
+  // Update visual filled state without full re-render
+  const inp = event?.target;
+  if (inp) { inp.classList.toggle('filled', !!val); }
+}
+
+function handleNote(dayId, esId, val) {
+  setNote(dayId, esId, val);
+}
+
+function scrollToWeek(inp) {
+  const row = inp.closest('.weeks-scroll');
+  if (row) {
+    const cell = inp.closest('.wk-cell');
+    if (cell) row.scrollLeft = Math.max(0, cell.offsetLeft - 10);
+  }
+}
+
+function changeWeek(delta) {
+  curWeek = Math.min(MAX_WEEKS, Math.max(1, curWeek + delta));
+  persist();
+  if (selDay) renderDetail(selDay);
+  else renderHome();
+}
+
+// ─────────────────────────────────
+// OFFLINE
+// ─────────────────────────────────
+window.addEventListener('online', () => document.getElementById('offlineBadge').classList.remove('show'));
+window.addEventListener('offline', () => document.getElementById('offlineBadge').classList.add('show'));
+if (!navigator.onLine) document.getElementById('offlineBadge').classList.add('show');
+
+// ─────────────────────────────────
+// SERVICE WORKER (offline)
+// ─────────────────────────────────
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'gymgodmode-v1';
+    self.addEventListener('install', e => {
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      clients.claim();
+    });
+    self.addEventListener('fetch', e => {
+      if (e.request.url.includes('fonts.googleapis') || e.request.url.includes('fonts.gstatic')) {
+        e.respondWith(
+          caches.open(CACHE).then(cache =>
+            cache.match(e.request).then(cached =>
+              cached || fetch(e.request).then(res => { cache.put(e.request, res.clone()); return res; })
+            )
+          )
+        );
+      }
+    });
+  `;
+  const swBlob = new Blob([swCode], {type:'text/javascript'});
+  const swURL = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swURL).catch(() => {});
+}
+
+// ─────────────────────────────────
+// BOOT
+// ─────────────────────────────────
+renderHome();
+</script>
+</body>
+</html>
